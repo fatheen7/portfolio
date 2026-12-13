@@ -612,6 +612,25 @@ details.has-back > .back-practice { right: calc(100% + 38px); top: 4px; }
 @media (max-width: 640px) { .tk-list { padding-inline: 16px; } .tk-row { flex-direction: column; align-items: flex-start; gap: 10px; } .tk-group { flex: none; } .tk-tools { gap: 8px; } .tool { width: 44px; height: 44px; } .tool svg { width: 26px; height: 26px; padding: 3px; border-radius: 7px; } }
 @media (max-width: 380px) { .tool { width: 40px; height: 40px; } .tool svg { width: 24px; height: 24px; } }
 
+/* Lines: one quote at a time in a single row; dots switch, auto-advances gently */
+#lines .quotes { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 20px; padding: 20px 24px 18px; }
+#lines .q { grid-area: 1 / 1; display: block !important; padding: 0; border: 0 !important; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+#lines .q.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease, visibility 0s; }
+#lines .q blockquote { font: italic 400 22px/1.3 var(--serif); max-width: 34ch; text-wrap: balance; }
+#lines .q figcaption { margin-top: 8px; }
+#lines .q-nav { grid-area: 1 / 2; display: flex; gap: 6px; padding-bottom: 3px; }
+#lines .q-dot { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; }
+#lines .q-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .2s, transform .2s; }
+#lines .q-dot:hover::before { background: var(--muted); }
+#lines .q-dot.is-on::before { background: var(--accent); transform: scale(1.25); }
+#lines .q-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 640px) {
+  #lines .quotes { grid-template-columns: 1fr; padding: 16px 16px 14px; }
+  #lines .q blockquote { font-size: 19px; }
+  #lines .q-nav { grid-area: 2 / 1; padding: 0; margin-left: -8px; }
+}
+@media (prefers-reduced-motion: reduce) { #lines .q, #lines .q.is-on { transition: none; transform: none; } }
+
 /* footer v3: line on top, stickers in one row below it */
 .foot-main { grid-template-columns: 1fr; gap: 6px; padding-bottom: 28px; }
 .foot-art { justify-self: start; padding-top: 0; }
@@ -779,7 +798,7 @@ details.has-back > .back-practice { right: calc(100% + 38px); top: 4px; }
   <section id="lines" data-rail="Lines">
     <div class="band"><h2>Lines I keep coming back to</h2></div>
     <p class="note">borrowed,<br>but lived<svg viewBox="0 0 54 34" aria-hidden="true"><path d="M50 4C40 26 22 30 5 22M5 22l9-1M5 22l5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-    <div class="quotes"><figure class="q"><blockquote>“If you are not embarrassed by the first version of your product, you’ve launched too late.”</blockquote><figcaption>Reid Hoffman</figcaption></figure><figure class="q"><blockquote>“The essence of strategy is choosing what not to do.”</blockquote><figcaption>Michael Porter</figcaption></figure><figure class="q"><blockquote>“The most important thing in communication is hearing what isn’t said.”</blockquote><figcaption>Peter Drucker</figcaption></figure><figure class="q"><blockquote>“Your most unhappy customers are your greatest source of learning.”</blockquote><figcaption>Bill Gates</figcaption></figure></div>
+    <div class="quotes"><figure class="q is-on"><blockquote>“If you are not embarrassed by the first version of your product, you’ve launched too late.”</blockquote><figcaption>Reid Hoffman</figcaption></figure><figure class="q"><blockquote>“The essence of strategy is choosing what not to do.”</blockquote><figcaption>Michael Porter</figcaption></figure><figure class="q"><blockquote>“The most important thing in communication is hearing what isn’t said.”</blockquote><figcaption>Peter Drucker</figcaption></figure><figure class="q"><blockquote>“Your most unhappy customers are your greatest source of learning.”</blockquote><figcaption>Bill Gates</figcaption></figure><div class="q-nav" role="group" aria-label="Choose a quote"><button type="button" class="q-dot is-on" aria-label="Quote 1 of 4" aria-current="true"></button><button type="button" class="q-dot" aria-label="Quote 2 of 4"></button><button type="button" class="q-dot" aria-label="Quote 3 of 4"></button><button type="button" class="q-dot" aria-label="Quote 4 of 4"></button></div></div>
   </section>
 
   <section id="looking" data-rail="Looking for">
@@ -3476,6 +3495,22 @@ display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:22px;align-
   }
   $("#resume-top").addEventListener("click", saveResume);
   $("#resume-bottom").addEventListener("click", saveResume);
+
+  // Lines: show one quote at a time; dots switch it, and it moves on by itself every 7s until someone picks one
+  (function () {
+    var qs = $$("#lines .q"), dots = $$("#lines .q-dot"), cur = 0, timer = 0, sec = $("#lines");
+    if (!qs.length) return;
+    function show(i) { cur = (i + qs.length) % qs.length;
+      qs.forEach(function (q, k) { q.classList.toggle("is-on", k === cur); q.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+      dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); if (k === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); }); }
+    function stop() { clearInterval(timer); timer = 0; }
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { stop(); show(k); }); });
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) { timer = setInterval(function () { if (!document.hidden) show(cur + 1); }, 7000);
+      sec.addEventListener("mouseenter", function () { if (timer) { clearInterval(timer); timer = -1; } });
+      sec.addEventListener("mouseleave", function () { if (timer === -1) timer = setInterval(function () { if (!document.hidden) show(cur + 1); }, 7000); }); }
+    show(0);
+  })();
 
   // one case summary open at a time within Work
   var work = $$("#work details");
