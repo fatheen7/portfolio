@@ -618,23 +618,23 @@ details.has-back > .back-practice { right: calc(100% + 38px); top: 4px; }
 #lines .q.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease, visibility 0s; }
 #lines .q blockquote { font: italic 400 22px/1.3 var(--serif); max-width: 34ch; text-wrap: balance; }
 #lines .q figcaption { margin-top: 8px; }
-#lines .q-nav { grid-area: 1 / 2; align-self: end; display: flex; gap: 0; margin-right: -10px; }
-#lines .q-dot { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#lines .q-nav { grid-area: 1 / 2; align-self: end; display: flex; align-items: center; gap: 4px; margin-right: -6px; }
+#lines .q-arrow { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, transform .2s; -webkit-tap-highlight-color: transparent; }
+#lines .q-arrow svg { width: 15px; height: 15px; }
+#lines .q-arrow:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+#lines .q-arrow[data-step="1"]:hover { transform: translateX(2px); }
+#lines .q-arrow[data-step="-1"]:hover { transform: translateX(-2px); }
+#lines .q-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#lines .q-count { min-width: 38px; text-align: center; font: 400 12px var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
 #lines .quotes { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
-#lines .q-hint { grid-area: 2 / 2; justify-self: end; font: 400 11px var(--mono); color: var(--faint); margin: -4px 0 0; white-space: nowrap; }
-#lines .q-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background .2s, transform .2s; }
-#lines .q-dot:hover::before { background: var(--muted); }
-#lines .q-dot.is-on::before { background: var(--accent); transform: scale(1.25); }
-#lines .q-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (max-width: 640px) {
   #lines .quotes { grid-template-columns: 1fr; padding: 16px 16px 14px; }
   #lines .q blockquote { font-size: 19px; }
-  #lines .q-nav { grid-area: 2 / 1; margin: 0 0 0 -12px; }
-  #lines .q-dot { width: 44px; height: 44px; }
-  #lines .q-hint { grid-area: 2 / 1; justify-self: end; align-self: center; margin: 0; }
+  #lines .q-nav { grid-area: 2 / 1; justify-self: start; margin: 6px 0 0 -2px; }
+  #lines .q-arrow { width: 40px; height: 40px; }
+  #lines .q-nav { gap: 8px; }
 }
-#lines .h-mouse { display: none; }
-@media (hover: hover) and (pointer: fine) { #lines .h-mouse { display: inline; } #lines .h-touch { display: none; } }
+}
 @media (prefers-reduced-motion: reduce) { #lines .q, #lines .q.is-on { transition: none; transform: none; } }
 
 /* footer v3: line on top, stickers in one row below it */
@@ -804,7 +804,7 @@ details.has-back > .back-practice { right: calc(100% + 38px); top: 4px; }
   <section id="lines" data-rail="Lines">
     <div class="band"><h2>Lines I keep coming back to</h2></div>
     <p class="note">borrowed,<br>but lived<svg viewBox="0 0 54 34" aria-hidden="true"><path d="M50 4C40 26 22 30 5 22M5 22l9-1M5 22l5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-    <div class="quotes"><figure class="q is-on"><blockquote>“If you are not embarrassed by the first version of your product, you’ve launched too late.”</blockquote><figcaption>Reid Hoffman</figcaption></figure><figure class="q"><blockquote>“The essence of strategy is choosing what not to do.”</blockquote><figcaption>Michael Porter</figcaption></figure><figure class="q"><blockquote>“The most important thing in communication is hearing what isn’t said.”</blockquote><figcaption>Peter Drucker</figcaption></figure><figure class="q"><blockquote>“Your most unhappy customers are your greatest source of learning.”</blockquote><figcaption>Bill Gates</figcaption></figure><p class="q-hint" aria-hidden="true"><span class="h-touch">tap for next</span><span class="h-mouse">click a quote for the next</span></p><div class="q-nav" role="group" aria-label="Choose a quote"><button type="button" class="q-dot is-on" aria-label="Quote 1 of 4" aria-current="true"></button><button type="button" class="q-dot" aria-label="Quote 2 of 4"></button><button type="button" class="q-dot" aria-label="Quote 3 of 4"></button><button type="button" class="q-dot" aria-label="Quote 4 of 4"></button></div></div>
+    <div class="quotes"><figure class="q is-on"><blockquote>“If you are not embarrassed by the first version of your product, you’ve launched too late.”</blockquote><figcaption>Reid Hoffman</figcaption></figure><figure class="q"><blockquote>“The essence of strategy is choosing what not to do.”</blockquote><figcaption>Michael Porter</figcaption></figure><figure class="q"><blockquote>“The most important thing in communication is hearing what isn’t said.”</blockquote><figcaption>Peter Drucker</figcaption></figure><figure class="q"><blockquote>“Your most unhappy customers are your greatest source of learning.”</blockquote><figcaption>Bill Gates</figcaption></figure><div class="q-nav" role="group" aria-label="Quotes"><button type="button" class="q-arrow" data-step="-1" aria-label="Previous quote"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="q-count" aria-live="polite">1 / 4</span><button type="button" class="q-arrow" data-step="1" aria-label="Next quote"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   </section>
 
   <section id="looking" data-rail="Looking for">
@@ -3504,19 +3504,18 @@ display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:22px;align-
 
   // Lines: show one quote at a time; dots switch it, and it moves on by itself every 7s until someone picks one
   (function () {
-    var qs = $$("#lines .q"), dots = $$("#lines .q-dot"), cur = 0, timer = 0, sec = $("#lines");
+    var qs = $$("#lines .q"), count = $("#lines .q-count"), cur = 0, timer = 0, sec = $("#lines");
     if (!qs.length) return;
     function show(i) { cur = (i + qs.length) % qs.length;
       qs.forEach(function (q, k) { q.classList.toggle("is-on", k === cur); q.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
-      dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); if (k === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); }); }
+      count.textContent = (cur + 1) + " / " + qs.length; }
     function stop() { clearInterval(timer); timer = 0; }
-    dots.forEach(function (d, k) { d.addEventListener("click", function () { stop(); show(k); }); });
+    $$("#lines .q-arrow").forEach(function (a) { a.addEventListener("click", function (e) { e.stopPropagation(); stop(); show(cur + Number(a.dataset.step)); }); });
     var box = $("#lines .quotes"), x0 = null;
-    box.addEventListener("click", function (e) { if (e.target.closest(".q-dot")) return; stop(); show(cur + 1); });
+    box.addEventListener("click", function (e) { if (e.target.closest(".q-nav")) return; stop(); show(cur + 1); });
     box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) { e.preventDefault(); stop(); show(cur + (dx < 0 ? 1 : -1)); } });
-    $("#lines .q-nav").addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); stop(); show(cur + (e.key === "ArrowRight" ? 1 : -1)); dots[cur].focus(); });
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) { timer = setInterval(function () { if (!document.hidden) show(cur + 1); }, 7000);
       sec.addEventListener("mouseenter", function () { if (timer) { clearInterval(timer); timer = -1; } });
